@@ -111,26 +111,32 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 mkdir -p src/quote_of_the_day/data
 ```
 
-**Step 2: 创建 quotes.json**
+**Step 2: 创建 quotes.json (精选 20 条名言)**
 
 ```json
 [
-  {
-    "text": "The only way to do great work is to love what you do.",
-    "author": "Steve Jobs"
-  },
-  {
-    "text": "Innovation distinguishes between a leader and a follower.",
-    "author": "Steve Jobs"
-  },
-  {
-    "text": "Code is like humor. When you have to explain it, it's bad.",
-    "author": "Cory House"
-  }
+  {"text": "The only way to do great work is to love what you do.", "author": "Steve Jobs"},
+  {"text": "Innovation distinguishes between a leader and a follower.", "author": "Steve Jobs"},
+  {"text": "Code is like humor. When you have to explain it, it's bad.", "author": "Cory House"},
+  {"text": "First, solve the problem. Then, write the code.", "author": "John Johnson"},
+  {"text": "Simplicity is the soul of efficiency.", "author": "Austin Freeman"},
+  {"text": "Make it work, make it right, make it fast.", "author": "Kent Beck"},
+  {"text": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", "author": "Martin Fowler"},
+  {"text": "Truth can only be found in one place: the code.", "author": "Robert C. Martin"},
+  {"text": "The best error message is the one that never shows up.", "author": "Thomas Fuchs"},
+  {"text": "Walking on water and developing software from a specification are easy if both are frozen.", "author": "Edward V. Berard"},
+  {"text": "It's not a bug – it's an undocumented feature.", "author": "Anonymous"},
+  {"text": "Before software can be reusable it first has to be usable.", "author": "Ralph Johnson"},
+  {"text": "The most disastrous thing that you can ever learn is your first programming language.", "author": "Alan Kay"},
+  {"text": "Programs must be written for people to read, and only incidentally for machines to execute.", "author": "Harold Abelson"},
+  {"text": "Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.", "author": "John Woods"},
+  {"text": "Perfection is achieved not when there is nothing more to add, but rather when there is nothing more to take away.", "author": "Antoine de Saint-Exupery"},
+  {"text": "Debugging is twice as hard as writing the code in the first place.", "author": "Brian Kernighan"},
+  {"text": "The function of good software is to make the complex appear to be simple.", "author": "Grady Booch"},
+  {"text": "Good code is its own best documentation.", "author": "Steve McConnell"},
+  {"text": "Deleted code is debugged code.", "author": "Jeff Sickel"}
 ]
 ```
-
-(添加 50-100 条精选名言)
 
 **Step 3: 提交**
 
@@ -150,7 +156,14 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 - Create: `src/quote_of_the_day/fetcher.py`
 - Create: `tests/test_fetcher.py`
 
-**Step 1: 编写失败的测试**
+**Step 1: 创建 __init__.py**
+
+```python
+"""Quote of the Day - 终端每日名言工具"""
+__version__ = "0.1.0"
+```
+
+**Step 2: 编写失败的测试**
 
 ```python
 # tests/test_fetcher.py
@@ -163,7 +176,7 @@ def test_get_daily_quote_returns_dict():
     assert "author" in quote
 ```
 
-**Step 2: 运行测试验证失败**
+**Step 3: 运行测试验证失败**
 
 ```bash
 pytest tests/test_fetcher.py -v
@@ -171,13 +184,9 @@ pytest tests/test_fetcher.py -v
 
 Expected: FAIL with "ModuleNotFoundError"
 
-**Step 3: 实现最小功能**
+**Step 4: 实现最小功能**
 
 ```python
-# src/quote_of_the_day/__init__.py
-"""Quote of the Day - 终端每日名言工具"""
-__version__ = "0.1.0"
-
 # src/quote_of_the_day/fetcher.py
 import json
 import hashlib
@@ -195,18 +204,16 @@ def get_daily_quote():
     except:
         pass
 
-    # 回退到本地库
     quotes_file = Path(__file__).parent / "data" / "quotes.json"
     with open(quotes_file, "r", encoding="utf-8") as f:
         quotes = json.load(f)
 
-    # 使用日期哈希选择固定名言
     today = date.today().isoformat()
     index = int(hashlib.md5(today.encode()).hexdigest(), 16) % len(quotes)
     return quotes[index]
 ```
 
-**Step 4: 运行测试验证通过**
+**Step 5: 运行测试验证通过**
 
 ```bash
 pytest tests/test_fetcher.py -v
@@ -214,7 +221,7 @@ pytest tests/test_fetcher.py -v
 
 Expected: PASS
 
-**Step 5: 提交**
+**Step 6: 提交**
 
 ```bash
 git add src/quote_of_the_day/__init__.py src/quote_of_the_day/fetcher.py tests/test_fetcher.py
@@ -239,7 +246,7 @@ from quote_of_the_day.display import display_quote
 
 def test_display_quote_accepts_dict():
     quote = {"text": "Test quote", "author": "Test Author"}
-    display_quote(quote)  # 不应抛出异常
+    display_quote(quote)
 ```
 
 **Step 2: 运行测试验证失败**
@@ -261,19 +268,10 @@ from rich.panel import Panel
 def display_quote(quote):
     """使用 rich Panel 显示名言"""
     console = Console()
-
     colors = ["cyan", "magenta", "green", "yellow"]
     border_color = random.choice(colors)
-
     text = f'"{quote["text"]}"\n\n— {quote["author"]}'
-
-    panel = Panel(
-        text,
-        border_style=border_color,
-        expand=False,
-        width=min(80, console.width)
-    )
-
+    panel = Panel(text, border_style=border_color, expand=False, width=min(80, console.width))
     console.print(panel, justify="center")
 ```
 
@@ -362,18 +360,13 @@ from pathlib import Path
 def install():
     """自动集成到 shell 配置"""
     home = Path.home()
-    shells = [
-        home / ".bashrc",
-        home / ".zshrc"
-    ]
-
+    shells = [home / ".bashrc", home / ".zshrc"]
     line = "quote-of-the-day\n"
 
     for shell_config in shells:
         if shell_config.exists():
             with open(shell_config, "r") as f:
                 content = f.read()
-
             if "quote-of-the-day" not in content:
                 with open(shell_config, "a") as f:
                     f.write(f"\n# Quote of the Day\n{line}")
@@ -384,27 +377,22 @@ def install():
 def uninstall():
     """从 shell 配置中移除"""
     home = Path.home()
-    shells = [
-        home / ".bashrc",
-        home / ".zshrc"
-    ]
+    shells = [home / ".bashrc", home / ".zshrc"]
 
     for shell_config in shells:
         if shell_config.exists():
             with open(shell_config, "r") as f:
                 lines = f.readlines()
-
             with open(shell_config, "w") as f:
-                skip_next = False
+                skip = False
                 for line in lines:
                     if "# Quote of the Day" in line:
-                        skip_next = True
+                        skip = True
                         continue
-                    if skip_next and "quote-of-the-day" in line:
-                        skip_next = False
+                    if skip and "quote-of-the-day" in line:
+                        skip = False
                         continue
                     f.write(line)
-
             print(f"✓ 已从 {shell_config} 移除")
 ```
 
@@ -450,27 +438,7 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 
 ---
 
-## Task 7: 完善本地名言库
-
-**Files:**
-- Modify: `src/quote_of_the_day/data/quotes.json`
-
-**Step 1: 扩充名言库到 50-100 条**
-
-添加更多精选名言,涵盖技术、哲学、励志等主题
-
-**Step 2: 提交**
-
-```bash
-git add src/quote_of_the_day/data/quotes.json
-git commit -m "feat: 扩充本地名言库
-
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
-```
-
----
-
-## Task 8: 完善 README 文档
+## Task 7: 完善 README 文档
 
 **Files:**
 - Modify: `README.md`
@@ -478,17 +446,17 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 **Step 1: 更新 README**
 
 ```markdown
-# Quote of the Day 📜
+# Quote of the Day
 
 终端每日名言工具 - 每次打开终端时显示一句精美的名言
 
 ## 特性
 
-- 🌐 优先使用在线 API,失败时回退到本地库
-- 🎨 使用 rich 库美化显示
-- 📅 每日固定名言(同一天显示相同内容)
-- ⚡ 快速响应(2 秒超时)
-- 🔧 自动集成到 shell 配置
+- 优先使用在线 API,失败时回退到本地库
+- 使用 rich 库美化显示
+- 每日固定名言(同一天显示相同内容)
+- 快速响应(2 秒超时)
+- 自动集成到 shell 配置
 
 ## 安装
 
@@ -563,4 +531,4 @@ quote-of-the-day/
 └── LICENSE
 ```
 
-运行 `poetry install` 安装依赖,然后使用 `quote-of-the-day` 命令测试。
+运行 `python -m quote_of_the_day` 测试功能。
