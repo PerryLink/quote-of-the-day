@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "quote-of-the-day"
+version = "0.1.0"
+description = "终端每日名言工具"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [{include = "quote_of_the_day", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+requests = "^2.31.0"
+rich = "^13.7.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+
+[tool.poetry.scripts]
+quote-of-the-day = "quote_of_the_day.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
