@@ -502,12 +502,131 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 
 ---
 
+## Task 8: 添加 GitHub Actions CI 测试
+
+**Files:**
+- Create: `.github/workflows/test.yml`
+
+**Step 1: 创建目录**
+
+```bash
+mkdir -p .github/workflows
+```
+
+**Step 2: 创建 test.yml**
+
+```yaml
+name: Tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests rich pytest
+          pip install -e .
+
+      - name: Run tests
+        run: pytest tests/ -v
+```
+
+**Step 3: 提交**
+
+```bash
+git add .github/workflows/test.yml
+git commit -m "ci: 添加 GitHub Actions 自动测试
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+```
+
+---
+
+## Task 9: 添加 PyPI 自动发布流
+
+**Files:**
+- Create: `.github/workflows/publish.yml`
+
+**Step 1: 创建 publish.yml**
+
+```yaml
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Build package
+        run: poetry build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+```
+
+**Step 2: 配置说明**
+
+在 GitHub 仓库 Settings → Secrets and variables → Actions 中添加:
+- `PYPI_API_TOKEN`: PyPI 账号的 API Token
+
+发布命令: `git tag v0.1.0 && git push origin v0.1.0`
+
+**Step 3: 提交**
+
+```bash
+git add .github/workflows/publish.yml
+git commit -m "ci: 添加 PyPI 自动发布工作流
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+```
+
+---
+
 ## 完成
 
 所有任务完成后,项目结构如下:
 
 ```
 quote-of-the-day/
+├── .github/
+│   └── workflows/
+│       ├── test.yml
+│       └── publish.yml
 ├── src/
 │   └── quote_of_the_day/
 │       ├── __init__.py
@@ -531,4 +650,9 @@ quote-of-the-day/
 └── LICENSE
 ```
 
-运行 `python -m quote_of_the_day` 测试功能。
+**验收标准**:
+- `python -m quote_of_the_day` 能正常显示彩色名言面板
+- `quote-of-the-day --install` 能成功写入 shell 配置
+- 所有测试通过 (`pytest -v`)
+- GitHub Actions CI 绿色
+- 推送 `v*` tag 后自动发布到 PyPI
