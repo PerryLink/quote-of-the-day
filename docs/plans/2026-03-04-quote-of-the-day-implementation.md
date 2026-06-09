@@ -10,7 +10,7 @@
 
 ---
 
-## Task 1: 项目初始化
+## ~~Task 1: 项目初始化~~ ✅ COMPLETED (commit 12b2ec9)
 
 **Files:**
 - Create: `pyproject.toml`
@@ -100,7 +100,7 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 
 ---
 
-## Task 2: 创建本地名言库
+## ~~Task 2: 创建本地名言库~~ ✅ COMPLETED (commit 41ea7c4)
 
 **Files:**
 - Create: `src/quote_of_the_day/data/quotes.json`
@@ -149,7 +149,7 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 
 ---
 
-## Task 3: 实现名言获取器 (fetcher.py)
+## ~~Task 3: 实现名言获取器 (fetcher.py)~~ ✅ COMPLETED (commit ad20cdb)
 
 **Files:**
 - Create: `src/quote_of_the_day/__init__.py`
@@ -443,20 +443,30 @@ Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
 **Files:**
 - Modify: `README.md`
 
-**Step 1: 更新 README**
+**Step 1: 更新 README（含 badges + 完整使用说明）**
 
 ```markdown
-# Quote of the Day
+# 💬 Quote of the Day
 
-终端每日名言工具 - 每次打开终端时显示一句精美的名言
+> 每次打开终端，都多一份哲思。
 
-## 特性
+[![PyPI version](https://badge.fury.io/py/quote-of-the-day.svg)](https://badge.fury.io/py/quote-of-the-day)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://github.com/YOUR_USERNAME/quote-of-the-day/actions/workflows/test.yml/badge.svg)](https://github.com/YOUR_USERNAME/quote-of-the-day/actions)
 
-- 优先使用在线 API,失败时回退到本地库
-- 使用 rich 库美化显示
-- 每日固定名言(同一天显示相同内容)
-- 快速响应(2 秒超时)
-- 自动集成到 shell 配置
+终端每日名言工具 - 每次打开终端时，屏幕中央优雅浮现一句彩色边框名言。
+
+## ✨ 效果预览
+
+<!-- 录制 GIF 后替换此处 -->
+```
+╭──────────────────────────────────────────────────────────╮
+│  "The only way to do great work is to love what you do." │
+│                                                          │
+│                                        — Steve Jobs      │
+╰──────────────────────────────────────────────────────────╯
+```
 
 ## 安装
 
@@ -466,38 +476,50 @@ pip install quote-of-the-day
 
 ## 使用
 
-### 自动显示
+### 自动显示（推荐）
+
+每次打开终端自动显示名言：
 
 ```bash
 quote-of-the-day --install
 ```
 
-每次打开终端时自动显示名言
-
-### 手动显示
+### 手动运行
 
 ```bash
 quote-of-the-day
 ```
 
-### 卸载
+### 卸载 shell 集成
 
 ```bash
 quote-of-the-day --uninstall
 ```
+
+## 特性
+
+- 🌐 **在线优先**: 优先从 quotable.io API 获取新鲜名言
+- 📦 **本地回退**: 网络不可用时自动使用内置名言库
+- 📅 **每日固定**: 同一天始终显示相同名言
+- ⚡ **快速响应**: 2 秒 API 超时，不阻塞终端启动
+- 🎨 **彩色渲染**: 随机彩色边框（cyan / magenta / green / yellow）
 
 ## 许可证
 
 MIT License
 ```
 
-**Step 2: 提交**
+**Step 2: 替换 YOUR_USERNAME**
+
+将 README 中的 `YOUR_USERNAME` 替换为实际 GitHub 用户名。
+
+**Step 3: 提交**
 
 ```bash
 git add README.md
-git commit -m "docs: 完善 README 文档
+git commit -m "docs: 完善 README，添加 badges 和效果预览
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ```
 
 ---
