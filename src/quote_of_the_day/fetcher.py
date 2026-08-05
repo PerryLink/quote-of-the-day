@@ -11,7 +11,7 @@ def get_daily_quote():
         if response.status_code == 200:
             data = response.json()
             return {"text": data["content"], "author": data["author"]}
-    except:
+    except (requests.RequestException, ValueError, KeyError):
         pass
 
     quotes_file = Path(__file__).parent / "data" / "quotes.json"
