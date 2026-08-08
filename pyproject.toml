@@ -2,7 +2,7 @@
 name = "quote-of-the-day"
 version = "0.1.0"
 description = "终端每日名言工具"
-authors = ["Your Name <you@example.com>"]
+authors = ["PerryLink <novelnexusai@outlook.com>"]
 readme = "README.md"
 packages = [{include = "quote_of_the_day", from = "src"}]
 
