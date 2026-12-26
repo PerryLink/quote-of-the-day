@@ -2,8 +2,7 @@
 
 > A fresh quote every time you open your terminal.
 
-[![PyPI version](https://badge.fury.io/py/quote-of-the-day.svg)](https://badge.fury.io/py/quote-of-the-day)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Tests](https://github.com/PerryLink/quote-of-the-day/actions/workflows/test.yml/badge.svg)](https://github.com/PerryLink/quote-of-the-day/actions)
 
@@ -21,7 +20,7 @@ A lightweight terminal tool that displays an elegant, colorful quote every time 
 ## Quick Start
 
 ```bash
-pip install quote-of-the-day
+pip install git+https://github.com/PerryLink/quote-of-the-day.git
 ```
 
 Auto-display on every terminal open (recommended):
@@ -87,8 +86,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 > 每次打开终端，都多一份哲思。
 
-[![PyPI version](https://badge.fury.io/py/quote-of-the-day.svg)](https://badge.fury.io/py/quote-of-the-day)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Tests](https://github.com/PerryLink/quote-of-the-day/actions/workflows/test.yml/badge.svg)](https://github.com/PerryLink/quote-of-the-day/actions)
 
@@ -106,7 +104,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 ## 快速开始
 
 ```bash
-pip install quote-of-the-day
+pip install git+https://github.com/PerryLink/quote-of-the-day.git
 ```
 
 每次打开终端自动显示（推荐）：

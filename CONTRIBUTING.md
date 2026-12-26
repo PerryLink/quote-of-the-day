@@ -17,7 +17,7 @@ Found a bug or have a feature request? Please [open an issue](https://github.com
 
 ## Development Setup
 
-**Prerequisites:** Python 3.8+, [Poetry](https://python-poetry.org/)
+**Prerequisites:** Python 3.10+, [Poetry](https://python-poetry.org/)
 
 ```bash
 # 1. Fork and clone the repository
